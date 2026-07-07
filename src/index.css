@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  /* Thin, unobtrusive scrollbars for panels. */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+  }
+}
+
+/* Editable text overlay used by the PDF editor.
+   Transparent by default so the rendered page shows through; focusing or editing
+   reveals a white mask + dark text so the change replaces the original glyphs. */
+.editable-text {
+  outline: none;
+  white-space: pre;
+  cursor: text;
+  border-radius: 2px;
+  color: transparent;
+  caret-color: #1a46f5;
+  transition:
+    box-shadow 0.12s ease,
+    background-color 0.12s ease;
+}
+.editable-text:hover {
+  background-color: rgb(48 102 255 / 0.08);
+  box-shadow: 0 0 0 1px rgb(48 102 255 / 0.35);
+}
+.editable-text:focus {
+  color: var(--fg, #0f172a);
+  background-color: var(--bg, #ffffff);
+  box-shadow: 0 0 0 2px rgb(48 102 255 / 0.7);
+}
+.editable-text[data-edited='true'] {
+  color: var(--fg, #0f172a);
+  background-color: var(--bg, #ffffff);
+  box-shadow: 0 0 0 1px rgb(16 185 129 / 0.7);
+}
+.editable-text[data-edited='true']:focus {
+  box-shadow: 0 0 0 2px rgb(16 185 129 / 0.9);
+}
