@@ -6,9 +6,12 @@
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-pdf--studio-black?logo=vercel&logoColor=white)](https://pdf-studio-brown.vercel.app/)
 [![Support on Patreon](https://img.shields.io/badge/Patreon-Support%20this%20project-f96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/MuhammedDemir)
 
 A local-first React app to **upload a PDF, export its content as JSON, restructure it with AI, and edit text directly on the page while preserving fonts.** Everything runs in the browser — your file never leaves the device (the only network call is the optional AI request to the endpoint you configure).
+
+### ▶️ [Try the live demo → pdf-studio-brown.vercel.app](https://pdf-studio-brown.vercel.app/)
 
 > 💜 **PDF Studio is free and open source (MIT).** If it's useful to you, please consider [**supporting its development on Patreon**](https://www.patreon.com/cw/MuhammedDemir) — it's genuinely appreciated and helps keep the project maintained. Not required, ever.
 
