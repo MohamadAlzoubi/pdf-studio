@@ -5,7 +5,7 @@ import { z } from 'zod';
  * is ever sent anywhere except the model endpoint the user points us at; the key
  * lives only in the browser (optionally persisted to localStorage by the store).
  */
-export const aiProviderSchema = z.enum(['anthropic', 'openai']);
+export const aiProviderSchema = z.enum(['anthropic', 'openai', 'gemini']);
 export type AiProvider = z.infer<typeof aiProviderSchema>;
 
 export const aiConfigSchema = z.object({
@@ -41,6 +41,13 @@ export const providerDefaults: Record<
     baseUrl: 'https://api.openai.com/v1/chat/completions',
     label: 'OpenAI-compatible',
     keyHint: 'sk-…',
+  },
+  gemini: {
+    model: 'gemini-2.5-flash',
+    // `{model}` is substituted with the chosen model at request time.
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+    label: 'Google (Gemini)',
+    keyHint: 'AIza…',
   },
 };
 

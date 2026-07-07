@@ -1,5 +1,6 @@
-import { AlertCircle, Braces, FileJson, Pencil, Sparkles } from 'lucide-react';
+import { AlertCircle, Braces, FileJson, Heart, Pencil, Sparkles } from 'lucide-react';
 import { usePdfStore } from '@/store/pdfStore';
+import { PATREON_URL } from '@/lib/links';
 import { PdfDropzone } from './PdfDropzone';
 import { ProgressBar } from '@/components/ui/Misc';
 
@@ -88,6 +89,19 @@ export function UploadScreen() {
           </div>
         ))}
       </div>
+
+      <p className="text-center text-xs text-slate-400">
+        Free &amp; open source (MIT). If PDF Studio is useful to you,{' '}
+        <a
+          href={PATREON_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 font-medium text-rose-500 transition-colors hover:text-rose-600"
+        >
+          <Heart className="h-3.5 w-3.5" /> support it on Patreon
+        </a>
+        .
+      </p>
     </div>
   );
 }

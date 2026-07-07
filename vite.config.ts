@@ -5,6 +5,8 @@ import { fileURLToPath, URL } from 'node:url';
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  // Honour a PORT env var when set (e.g. tooling/preview), else Vite's default.
+  server: { port: process.env.PORT ? Number(process.env.PORT) : undefined },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

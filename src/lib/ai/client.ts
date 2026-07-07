@@ -121,6 +121,49 @@ async function callOpenAiCompatible(
   return text;
 }
 
+/** Build the Gemini endpoint, substituting the model into the URL path. */
+function resolveGeminiUrl(config: AiConfig): string {
+  const base = config.baseUrl || providerDefaults.gemini.baseUrl;
+  if (base.includes('{model}')) return base.replace('{model}', config.model);
+  // Already a full generateContent endpoint — use as-is.
+  if (/:generate[cC]ontent/.test(base)) return base;
+  // Otherwise treat it as a base path and append the model + method.
+  return `${base.replace(/\/$/, '')}/${config.model}:generateContent`;
+}
+
+async function callGemini(
+  config: AiConfig,
+  system: string,
+  user: string,
+  signal?: AbortSignal,
+): Promise<string> {
+  const res = await fetch(resolveGeminiUrl(config), {
+    method: 'POST',
+    signal,
+    headers: {
+      'content-type': 'application/json',
+      'x-goog-api-key': config.apiKey,
+    },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: 'user', parts: [{ text: user }] }],
+      generationConfig: {
+        temperature: config.temperature,
+        maxOutputTokens: config.maxTokens,
+        // Force a JSON payload, mirroring the other providers' JSON modes.
+        responseMimeType: 'application/json',
+      },
+    }),
+  });
+  if (!res.ok) throw new Error(await describeError(res));
+  const data = await res.json();
+  const text: string = (data.candidates?.[0]?.content?.parts ?? [])
+    .map((p: { text?: string }) => p.text ?? '')
+    .join('');
+  if (!text) throw new Error('Empty response from Gemini.');
+  return text;
+}
+
 async function describeError(res: Response): Promise<string> {
   let detail = '';
   try {
@@ -145,10 +188,14 @@ export async function generateJsonWithAi(
   const system = SYSTEM_PROMPT;
   const user = buildUserPrompt(input, config.instructions);
 
-  const raw =
-    config.provider === 'anthropic'
-      ? await callAnthropic(config, system, user, signal)
-      : await callOpenAiCompatible(config, system, user, signal);
+  let raw: string;
+  if (config.provider === 'anthropic') {
+    raw = await callAnthropic(config, system, user, signal);
+  } else if (config.provider === 'gemini') {
+    raw = await callGemini(config, system, user, signal);
+  } else {
+    raw = await callOpenAiCompatible(config, system, user, signal);
+  }
 
   return { json: parseJsonLoosely(raw), raw };
 }

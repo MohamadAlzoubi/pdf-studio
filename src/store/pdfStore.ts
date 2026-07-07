@@ -55,7 +55,7 @@ export const usePdfStore = create<PdfState>((set, get) => ({
   progress: null,
   error: null,
 
-  activeView: 'json',
+  activeView: 'editor',
   zoom: 1.25,
   currentPage: 0,
   edits: {},
@@ -89,7 +89,8 @@ export const usePdfStore = create<PdfState>((set, get) => ({
         documentJson,
         status: 'ready',
         progress: null,
-        activeView: 'json',
+        // Land the user in the editor; the JSON tab is there when they want it.
+        activeView: 'editor',
       });
     } catch (err) {
       set({
@@ -111,7 +112,7 @@ export const usePdfStore = create<PdfState>((set, get) => ({
       status: 'idle',
       progress: null,
       error: null,
-      activeView: 'json',
+      activeView: 'editor',
       zoom: 1.25,
       currentPage: 0,
       edits: {},

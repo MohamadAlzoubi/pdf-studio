@@ -102,8 +102,20 @@ export function AiPanel() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-slate-800">AI JSON generation</h3>
-                <p className="text-xs text-slate-500">Bring your own key — runs from your browser.</p>
+                <p className="text-xs text-slate-500">
+                  Restructure this PDF’s text into JSON — bring your own key.
+                </p>
               </div>
+            </div>
+
+            <div className="mb-4 rounded-lg border border-brand-100 bg-brand-50 px-3 py-2 text-xs leading-relaxed text-brand-700">
+              Structures the text extracted from{' '}
+              <b className="font-semibold">{fileName ?? 'this PDF'}</b>
+              {documentJson
+                ? ` (${documentJson.numPages} ${documentJson.numPages === 1 ? 'page' : 'pages'})`
+                : ''}{' '}
+              into clean JSON. The model only sees this document’s content — it doesn’t generate
+              anything unrelated to your file.
             </div>
 
             <div className="space-y-4">
@@ -114,6 +126,7 @@ export function AiPanel() {
                 >
                   <option value="anthropic">{providerDefaults.anthropic.label}</option>
                   <option value="openai">{providerDefaults.openai.label}</option>
+                  <option value="gemini">{providerDefaults.gemini.label}</option>
                 </Select>
               </Field>
 
@@ -200,15 +213,15 @@ export function AiPanel() {
                 </Button>
               ) : (
                 <Button className="w-full" onClick={run} disabled={!input}>
-                  <Play className="h-4 w-4" /> Generate JSON with AI
+                  <Play className="h-4 w-4" /> Generate JSON from this PDF
                 </Button>
               )}
             </div>
           </div>
 
           <p className="px-1 text-xs leading-relaxed text-slate-400">
-            The extracted page text is sent to the endpoint you configure. Nothing is sent anywhere
-            else. Use a key scoped for client-side use.
+            The text extracted from this PDF is sent to the endpoint you configure. Nothing else is
+            sent. Use a key scoped for client-side use.
           </p>
         </div>
 
@@ -258,7 +271,8 @@ export function AiPanel() {
                 <div className="flex h-full flex-col items-center justify-center gap-2 p-10 text-center text-slate-400">
                   <Sparkles className="h-8 w-8" />
                   <p className="text-sm">
-                    Configure your model and click <b>Generate</b> to structure this PDF into JSON.
+                    Configure your model and click <b>Generate</b> to structure the text from{' '}
+                    <b>{fileName ?? 'your PDF'}</b> into JSON.
                   </p>
                 </div>
               )

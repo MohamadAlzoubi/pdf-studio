@@ -1,6 +1,7 @@
-import { FileJson, FileText, Pencil, Sparkles } from 'lucide-react';
+import { FileJson, FileText, Heart, Pencil, Sparkles } from 'lucide-react';
 import { usePdfStore, type ViewTab } from '@/store/pdfStore';
 import { cn, formatBytes } from '@/lib/utils';
+import { PATREON_URL } from '@/lib/links';
 import { Button } from '@/components/ui/Button';
 import { JsonPanel } from '@/components/json/JsonPanel';
 import { PdfEditor } from '@/components/editor/PdfEditor';
@@ -50,9 +51,21 @@ export function Workspace() {
           ))}
         </nav>
 
-        <Button variant="outline" size="sm" onClick={reset}>
-          New file
-        </Button>
+        <div className="flex items-center gap-1.5">
+          <a
+            href={PATREON_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="PDF Studio is free & open source — support it on Patreon"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:bg-rose-50 hover:text-rose-600"
+          >
+            <Heart className="h-4 w-4" />
+            <span className="hidden sm:inline">Support</span>
+          </a>
+          <Button variant="outline" size="sm" onClick={reset}>
+            New file
+          </Button>
+        </div>
       </header>
 
       <main className="min-h-0 flex-1">

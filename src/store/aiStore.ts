@@ -53,12 +53,11 @@ export const useAiStore = create<AiState>()(
           config: {
             ...s.config,
             provider,
-            // Swap the model to the provider's default when it still matches the
-            // other provider's default (i.e. the user hasn't customised it).
-            model:
-              !s.config.model || s.config.model === providerDefaults[otherProvider(provider)].model
-                ? providerDefaults[provider].model
-                : s.config.model,
+            // Swap in the new provider's default model unless the user has typed
+            // a custom one (i.e. the current value isn't any provider's default).
+            model: isDefaultModel(s.config.model)
+              ? providerDefaults[provider].model
+              : s.config.model,
           },
         })),
 
@@ -80,6 +79,7 @@ export const useAiStore = create<AiState>()(
   ),
 );
 
-function otherProvider(p: AiProvider): AiProvider {
-  return p === 'anthropic' ? 'openai' : 'anthropic';
+/** True when the model is empty or still one of the provider defaults. */
+function isDefaultModel(model?: string): boolean {
+  return !model || Object.values(providerDefaults).some((d) => d.model === model);
 }

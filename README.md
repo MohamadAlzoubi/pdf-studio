@@ -6,8 +6,11 @@
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38BDF8?logo=tailwindcss&logoColor=white)
 ![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+[![Support on Patreon](https://img.shields.io/badge/Patreon-Support%20this%20project-f96854?logo=patreon&logoColor=white)](https://www.patreon.com/cw/MuhammedDemir)
 
 A local-first React app to **upload a PDF, export its content as JSON, restructure it with AI, and edit text directly on the page while preserving fonts.** Everything runs in the browser — your file never leaves the device (the only network call is the optional AI request to the endpoint you configure).
+
+> 💜 **PDF Studio is free and open source (MIT).** If it's useful to you, please consider [**supporting its development on Patreon**](https://www.patreon.com/cw/MuhammedDemir) — it's genuinely appreciated and helps keep the project maintained. Not required, ever.
 
 <br/>
 
@@ -16,7 +19,7 @@ A local-first React app to **upload a PDF, export its content as JSON, restructu
 | | |
 |---|---|
 | 📄 **Extract to JSON** | Parses text runs, positions (PDF points), font metadata, and document metadata into clean, **Zod-validated** JSON. Copy or download it. |
-| ✨ **AI structuring** | Bring your own key (Anthropic or any OpenAI-compatible endpoint). Sends the extracted text to the model and returns clean structured JSON — great for scanned/messy PDFs or bespoke shapes (invoices, forms, tables). |
+| ✨ **AI structuring** | Bring your own key (Anthropic, Google Gemini, or any OpenAI-compatible endpoint). Sends the extracted text to the model and returns clean structured JSON — great for scanned/messy PDFs or bespoke shapes (invoices, forms, tables). |
 | ✏️ **Edit in place** | Click any text on the rendered page and rewrite it, or **toggle bold** (floating **B** button / ⌘·Ctrl+B). Untouched content keeps its **exact original fonts** (the original bytes are never re-encoded); only edited runs are redrawn. Optionally embed a TTF/OTF for exact/Unicode fonts. |
 
 ## Tech stack
@@ -62,7 +65,7 @@ src/
 │   │   ├── render.ts  #   page → canvas + overlay geometry
 │   │   ├── fonts.ts   #   font heuristics + standard-font mapping
 │   │   └── export.ts  #   apply edits with pdf-lib
-│   ├── ai/client.ts   # provider-flexible AI call (Anthropic / OpenAI-compatible)
+│   ├── ai/client.ts   # provider-flexible AI call (Anthropic / Gemini / OpenAI-compatible)
 │   └── utils.ts       # cn(), downloads, formatting
 ├── hooks/useRenderedPage.ts   # cancellable page rendering
 └── components/
@@ -82,7 +85,7 @@ The original PDF bytes are loaded into `pdf-lib` **untouched**, so every glyph y
 
 ## AI configuration
 
-- **Provider** — Anthropic (`claude-sonnet-5` by default) or any OpenAI-compatible endpoint.
+- **Provider** — Anthropic (`claude-sonnet-5` by default), Google Gemini (`gemini-2.5-flash`), or any OpenAI-compatible endpoint.
 - **API key** — kept in memory only, unless you tick *“Remember my API key on this device”* (then it's stored in `localStorage`).
 - **Custom endpoint** — point at a proxy/gateway (useful to avoid browser CORS limits, or for Azure/self-hosted models).
 - Anthropic calls include the `anthropic-dangerous-direct-browser-access` header required for direct browser use.
@@ -99,6 +102,14 @@ The original PDF bytes are loaded into `pdf-lib` **untouched**, so every glyph y
 ## Privacy
 
 Parsing, rendering, editing and export are 100% client-side. The only outbound request is the AI call, and only to the endpoint you configure.
+
+## 💜 Support
+
+PDF Studio is **free and open source** — no paywalls, no accounts, no tracking. If it saves you time or you'd like to see it keep improving, you can support the work here:
+
+- **[Become a supporter on Patreon →](https://www.patreon.com/cw/MuhammedDemir)**
+
+Support is completely optional and always appreciated. Starring the repo and sharing it helps just as much. 🙏
 
 ## Contributing
 
